@@ -1,51 +1,119 @@
-// Smooth Scroll
-document.querySelectorAll('nav a').forEach(link=>{
-link.addEventListener('click',function(e){
-e.preventDefault();
-const id=this.getAttribute('href');
-document.querySelector(id).scrollIntoView({
-behavior:'smooth'
-});
-});
-});
+/* =====================================
+   PREMIUM HERO SLIDER
+===================================== */
 
-// Header Shadow on Scroll
-window.addEventListener('scroll',()=>{
-const header=document.querySelector('header');
+const slides = document.querySelectorAll(".slide");
+const next = document.querySelector(".next");
+const prev = document.querySelector(".prev");
 
-if(window.scrollY>50){
-header.style.boxShadow="0 5px 20px rgba(0,0,0,0.3)";
-}else{
-header.style.boxShadow="0 2px 10px rgba(0,0,0,0.2)";
+let current = 0;
+
+function showSlide(index){
+
+    slides.forEach(slide=>{
+        slide.classList.remove("active");
+    });
+
+    slides[index].classList.add("active");
 }
+
+next.addEventListener("click",()=>{
+
+    current++;
+
+    if(current >= slides.length){
+
+        current = 0;
+    }
+
+    showSlide(current);
+
 });
 
-// Card Animation
-const cards=document.querySelectorAll(".card");
+prev.addEventListener("click",()=>{
+
+    current--;
+
+    if(current < 0){
+
+        current = slides.length-1;
+    }
+
+    showSlide(current);
+
+});
+
+/* Auto Slider */
+
+setInterval(()=>{
+
+    current++;
+
+    if(current >= slides.length){
+
+        current = 0;
+    }
+
+    showSlide(current);
+
+},5000);
+
+
+
+/* =====================================
+   SMOOTH SCROLL
+===================================== */
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+
+    anchor.addEventListener("click",function(e){
+
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute("href")).scrollIntoView({
+
+            behavior:"smooth"
+
+        });
+
+    });
+
+});
+
+
+
+/* =====================================
+   ACTIVE MENU
+===================================== */
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".navbar a");
 
 window.addEventListener("scroll",()=>{
 
-cards.forEach(card=>{
+    let currentSection="";
 
-const top=card.getBoundingClientRect().top;
+    sections.forEach(section=>{
 
-if(top<window.innerHeight-100){
+        const sectionTop=section.offsetTop-120;
 
-card.style.opacity="1";
-card.style.transform="translateY(0)";
+        if(pageYOffset>=sectionTop){
 
-}
+            currentSection=section.getAttribute("id");
+        }
 
-});
+    });
 
-});
+    navLinks.forEach(link=>{
 
-cards.forEach(card=>{
+        link.classList.remove("active");
 
-card.style.opacity="0";
+        if(link.getAttribute("href")==="#"+currentSection){
 
-card.style.transform="translateY(40px)";
+            link.classList.add("active");
 
-card.style.transition=".6s";
+        }
+
+    });
 
 });
